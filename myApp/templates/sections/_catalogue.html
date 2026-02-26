@@ -1,0 +1,775 @@
+{% comment %}
+Billion-dollar Catalogue — Editorial Premium Layout
+Tailwind Head + FontAwesome
+{% endcomment %}
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  #catalogue {
+    --blue-e: #3B82F6;
+    --pink-n: #EC4899;
+    --text-light: #F1F5F9;
+    --text-mid: #94A3B8;
+    --text-dark: #334155;
+    --dark-2: #0F172A;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.08rem;
+  }
+
+  #catalogue .serif { font-family: 'Instrument Serif', serif; }
+
+  /* Hero tiles */
+  .cat-hero-tile {
+    position: relative;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(15,23,42,0.7);
+    backdrop-filter: blur(16px);
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .cat-hero-tile:hover {
+    transform: translateY(-3px);
+    border-color: rgba(59,130,246,0.3);
+  }
+  .cat-hero-tile::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top left, rgba(59,130,246,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .cat-hero-tile.pink::before {
+    background: radial-gradient(ellipse at top right, rgba(236,72,153,0.08) 0%, transparent 60%);
+  }
+
+  /* Small bento cards */
+  .cat-bento {
+    position: relative;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(15,23,42,0.5);
+    backdrop-filter: blur(12px);
+    padding: 20px 22px;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .cat-bento:hover {
+    border-color: rgba(255,255,255,0.12);
+    background: rgba(15,23,42,0.8);
+    transform: translateY(-2px);
+  }
+  .cat-bento::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .cat-bento:hover::after { opacity: 1; }
+
+  /* Card body text */
+  .cat-hero-tile p,
+  .cat-bento p {
+    font-size: 0.95rem;
+    color: #E2E8F0 !important;
+  }
+
+  /* Make titles feel like links on hover */
+  .cat-hero-tile h3,
+  .cat-bento h4 {
+    transition: color 0.2s, text-decoration-color 0.2s;
+  }
+  .cat-hero-tile:hover h3,
+  .cat-bento:hover h4 {
+    color: #BFDBFE;
+    text-decoration: underline;
+    text-decoration-color: rgba(191,219,254,0.9);
+  }
+
+  /* Tooltip on hover */
+  .cat-hero-tile::after {
+    content: 'View Demo';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 12px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #93C5FD;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .cat-hero-tile:hover::after {
+    opacity: 1;
+  }
+
+  .cat-bento::before {
+    content: 'View Demo';
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 10px;
+    background: rgba(15, 23, 42, 0.95);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #93C5FD;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    z-index: 10;
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  }
+  .cat-bento:hover::before {
+    opacity: 1;
+  }
+
+  /* Make tag rows stick to bottom of bento cards */
+  .cat-bento .cat-tag-row {
+    margin-top: auto;
+  }
+
+  /* Section dividers */
+  .cat-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px !important;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.07);
+    background: rgba(15,23,42,0.6);
+  }
+
+  /* Tag pills */
+  .cat-tag {
+    display: inline-block;
+    font-size: 12px !important;
+    padding: 3px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-mid);
+    white-space: nowrap;
+  }
+
+  /* Live badge */
+  .badge-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px !important;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: rgba(59,130,246,0.12);
+    border: 1px solid rgba(59,130,246,0.25);
+    color: #93C5FD;
+  }
+  .badge-live .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: #60A5FA;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .badge-pink {
+    background: rgba(236,72,153,0.12);
+    border-color: rgba(236,72,153,0.25);
+    color: #F9A8D4;
+  }
+  .badge-pink .dot { background: #F472B6; }
+
+  /* CTA row */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    color: white;
+    background: linear-gradient(135deg, var(--blue-e), var(--pink-n));
+    box-shadow: 0 20px 60px -20px rgba(236,72,153,0.4);
+    transition: opacity 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--text-light);
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(15,23,42,0.6);
+    backdrop-filter: blur(8px);
+    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
+  }
+  .btn-ghost:hover { background: rgba(15,23,42,0.9); transform: translateY(-1px); }
+
+  /* Number accent */
+  .num-accent {
+    font-family: 'Instrument Serif', serif;
+    font-size: 15px;
+    font-style: italic;
+    color: var(--text-dark);
+    min-width: 22px;
+  }
+
+  /* Hover arrow */
+  .arrow-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.03);
+    color: var(--text-mid);
+    font-size: 13px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .cat-hero-tile:hover .arrow-link,
+  .cat-bento:hover .arrow-link {
+    border-color: rgba(59,130,246,0.4);
+    background: rgba(59,130,246,0.1);
+    color: #93C5FD;
+  }
+
+  /* Grid helpers */
+  @media (min-width: 768px) {
+    .md\:col-span-7 { grid-column: span 7; }
+    .md\:col-span-5 { grid-column: span 5; }
+    .md\:col-span-6 { grid-column: span 6; }
+    .md\:col-span-4 { grid-column: span 4; }
+    .md\:col-span-8 { grid-column: span 8; }
+    .md\:col-span-12 { grid-column: span 12; }
+    .md\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  }
+</style>
+
+<section id="catalogue" class="relative py-28 px-4 overflow-hidden" style="background: #060C18;">
+
+  <!-- Ambient lighting -->
+  <div class="pointer-events-none absolute inset-0">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] rounded-full"
+         style="background: radial-gradient(ellipse, rgba(59,130,246,0.06) 0%, transparent 70%);"></div>
+    <div class="absolute bottom-0 right-0 w-[800px] h-[600px] rounded-full"
+         style="background: radial-gradient(ellipse, rgba(236,72,153,0.05) 0%, transparent 70%);"></div>
+    <!-- Subtle grid -->
+    <div class="absolute inset-0" style="background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.8;"></div>
+  </div>
+
+  <div class="relative max-w-6xl mx-auto">
+
+    <!-- ── HEADER ── -->
+    <div class="mb-20">
+      <div class="flex items-center gap-3 mb-8">
+        <span class="cat-section-label"><i class="fas fa-layer-group"></i> AI Capabilities Catalogue</span>
+        <span class="cat-tag">Everything in one view</span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+        <div class="max-w-2xl">
+          <h2 class="serif text-5xl md:text-6xl leading-[1.1]" style="color: #F1F5F9;">
+            Pick the systems.<br>
+            <em class="not-italic" style="background: linear-gradient(135deg, #93C5FD, #F9A8D4); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">We deploy the stack.</em>
+          </h2>
+          <p class="mt-5 text-base leading-relaxed" style="color: #64748B; max-width: 540px;">
+            Chat, voice, email, workflows, knowledge, support, sales, analytics — built to take actions inside your CRM.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 flex-shrink-0">
+          <a href="#" data-open-proposal-modal="true" class="btn-primary">
+            <i class="fas fa-calendar-check text-sm"></i> Book Demo
+          </a>
+          <a href="#" data-open-proposal-modal="true" class="btn-ghost">
+            <i class="fas fa-bolt text-sm"></i> Get Proposal
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── FEATURED LIVE DEMOS ── -->
+    <div class="mb-20">
+      <div class="flex items-center gap-4 mb-8">
+        <span class="badge-live"><span class="dot"></span> Live Demos</span>
+        <div class="flex-1 h-px" style="background: linear-gradient(90deg, rgba(59,130,246,0.2), transparent);"></div>
+      </div>
+
+      <!-- Row 1: Two big tiles -->
+      <div class="grid md:grid-cols-12 gap-4 mb-4">
+
+        <a href="https://danielwoodcourses-production.up.railway.app/" class="cat-hero-tile md:col-span-6 p-7 flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.2);">
+                <i class="fas fa-chalkboard-teacher text-sm" style="color: #60A5FA;"></i>
+              </div>
+              <span class="arrow-link"><i class="fas fa-arrow-up-right"></i></span>
+            </div>
+            <div class="badge-live mb-3" style="width: fit-content;">
+              <span class="dot"></span> Live Demo
+            </div>
+            <h3 class="text-lg font-semibold mb-2" style="color: #F1F5F9;">AI Course Creator Platform</h3>
+            <p class="text-sm leading-relaxed" style="color: #64748B;">Build comprehensive courses with AI-powered content generation. Create structured learning paths, interactive modules, and engaging educational experiences.</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="cat-tag">Course creation</span>
+            <span class="cat-tag">Learning paths</span>
+            <span class="cat-tag">Student management</span>
+          </div>
+        </a>
+
+        <a href="/demo/geo/" class="cat-hero-tile pink md:col-span-6 p-7 flex flex-col justify-between min-h-[240px]">
+          <div>
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(236,72,153,0.12); border: 1px solid rgba(236,72,153,0.2);">
+                <i class="fas fa-magnifying-glass-chart text-sm" style="color: #F472B6;"></i>
+              </div>
+              <span class="arrow-link"><i class="fas fa-arrow-up-right"></i></span>
+            </div>
+            <div class="badge-live badge-pink mb-3" style="width: fit-content;">
+              <span class="dot"></span> Live Demo
+            </div>
+            <h3 class="text-lg font-semibold mb-2" style="color: #F1F5F9;">SEO & Generative Engine Optimisation</h3>
+            <p class="text-sm leading-relaxed" style="color: #64748B;">Optimize for Google rankings and AI platforms (ChatGPT, Gemini, Claude, Perplexity). Keyword research, technical SEO, and GEO for maximum visibility.</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="cat-tag">SEO</span>
+            <span class="cat-tag">GEO</span>
+            <span class="cat-tag">AI-first content</span>
+            <span class="cat-tag">Technical SEO</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Row 2: Two more hero tiles -->
+      <div class="grid md:grid-cols-12 gap-4">
+
+        <a class="cat-hero-tile md:col-span-6 p-7 flex flex-col justify-between min-h-[220px]" href="#" onclick="document.getElementById('chatbot-toggle').click(); return false;">
+          <div>
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(59,130,246,0.12); border: 1px solid rgba(59,130,246,0.2);">
+                <i class="fas fa-robot text-sm" style="color: #60A5FA;"></i>
+              </div>
+              <span class="arrow-link"><i class="fas fa-arrow-up-right"></i></span>
+            </div>
+            <div class="badge-live mb-3" style="width: fit-content;"><span class="dot"></span> Live Demo</div>
+            <h3 class="text-lg font-semibold mb-2" style="color: #F1F5F9;">Website AI Assistant</h3>
+            <p class="text-sm leading-relaxed" style="color: #64748B;">Answers questions, guides users, captures leads, and hands off to humans. Try the chatbot in the bottom-right corner.</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="cat-tag">Lead capture</span>
+            <span class="cat-tag">CRM actions</span>
+            <span class="cat-tag">Human handoff</span>
+          </div>
+        </a>
+
+        <a href="https://katekai-production.up.railway.app/onboarding/" class="cat-hero-tile pink md:col-span-6 p-7 flex flex-col justify-between min-h-[220px]">
+          <div>
+            <div class="flex items-start justify-between mb-5">
+              <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: rgba(236,72,153,0.12); border: 1px solid rgba(236,72,153,0.2);">
+                <i class="fas fa-graduation-cap text-sm" style="color: #F472B6;"></i>
+              </div>
+              <span class="arrow-link"><i class="fas fa-arrow-up-right"></i></span>
+            </div>
+            <div class="badge-live badge-pink mb-3" style="width: fit-content;"><span class="dot"></span> Live Demo</div>
+            <h3 class="text-lg font-semibold mb-2" style="color: #F1F5F9;">Onboarding Assistant</h3>
+            <p class="text-sm leading-relaxed" style="color: #64748B;">Step-by-step guidance, completion tracking, and drop-off recovery. Interactive 12-step journey to create course blueprints.</p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="cat-tag">Guided flows</span>
+            <span class="cat-tag">Tracking</span>
+            <span class="cat-tag">CRM updates</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- ── ALL CAPABILITIES — EDITORIAL LIST LAYOUT ── -->
+    <div class="mb-16">
+      <div class="flex items-center gap-4 mb-10">
+        <span class="cat-section-label"><i class="fas fa-layer-group"></i> All Capabilities</span>
+        <div class="flex-1 h-px" style="background: rgba(255,255,255,0.05);"></div>
+      </div>
+
+      <!-- 3-column bento grid, grouped by category -->
+      <div class="space-y-10">
+
+        <!-- COMMUNICATION -->
+        <div>
+          <p class="cat-section-label mb-5" style="color: #475569; border-color: rgba(255,255,255,0.04);">
+            <i class="fas fa-comments"></i> Communication
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <a href="/demo/email-automation/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-envelope-open-text text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <div class="badge-live badge-pink mb-2" style="width:fit-content; font-size:9px; padding: 2px 8px;"><span class="dot" style="width:4px;height:4px;"></span>Demo</div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Email Automation</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Reads, triages, drafts replies, routes to team, updates CRM, and creates tasks automatically.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Auto-triage</span>
+                <span class="cat-tag" style="font-size:9.5px;">CRM sync</span>
+                <span class="cat-tag" style="font-size:9.5px;">Follow-ups</span>
+              </div>
+            </a>
+
+            <a href="/demo/omnichannel-support/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-headset text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <div class="badge-live mb-2" style="width:fit-content; font-size:9px; padding: 2px 8px;"><span class="dot" style="width:4px;height:4px;"></span>Demo</div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Omnichannel Support</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Website, social, and email in one system. Auto-replies, tickets, escalation, and human summaries.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Web + FB/IG</span>
+                <span class="cat-tag" style="font-size:9.5px;">Ticketing</span>
+                <span class="cat-tag" style="font-size:9.5px;">Handoff</span>
+              </div>
+            </a>
+
+            <a href="/demo/voice-agent/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-phone text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <span class="cat-tag mb-2" style="font-size:9.5px; display:inline-block;">24/7 phone</span>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Voice AI Agent</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Answers calls, routes, books appointments, and logs everything into your CRM.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Receptionist</span>
+                <span class="cat-tag" style="font-size:9.5px;">Booking</span>
+                <span class="cat-tag" style="font-size:9.5px;">Call summaries</span>
+              </div>
+            </a>
+
+            <a href="#" onclick="document.getElementById('chatbot-toggle').click(); return false;" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fab fa-whatsapp text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">WhatsApp Business Bot</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Customer service, updates, and bookings via WhatsApp with CRM sync.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Templates</span>
+                <span class="cat-tag" style="font-size:9.5px;">Media</span>
+                <span class="cat-tag" style="font-size:9.5px;">Routing</span>
+              </div>
+            </a>
+
+            <a href="/demo/booking-bot/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-calendar-check text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">AI Booking System</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Conversational booking for reservations, consultations, and appointments. Manages availability and syncs with your calendar.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Calendar sync</span>
+                <span class="cat-tag" style="font-size:9.5px;">Confirmation</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- KNOWLEDGE & DOCUMENTS -->
+        <div>
+          <p class="cat-section-label mb-5" style="color: #475569; border-color: rgba(255,255,255,0.04);">
+            <i class="fas fa-book"></i> Knowledge & Documents
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <a href="/demo/sop-bot/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-file-shield text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Internal SOP & Policy Bot</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Trained on your documentation. Secure answers with access control for onboarding and compliance.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Docs</span>
+                <span class="cat-tag" style="font-size:9.5px;">Secure access</span>
+                <span class="cat-tag" style="font-size:9.5px;">Onboarding</span>
+              </div>
+            </a>
+
+            <a href="https://document-qa-search.vercel.app/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-magnifying-glass text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Document Q&A</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Upload PDFs and get instant answers with page citations powered by AI semantic search.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">PDFs</span>
+                <span class="cat-tag" style="font-size:9.5px;">Summaries</span>
+                <span class="cat-tag" style="font-size:9.5px;">Citations</span>
+              </div>
+            </a>
+
+            <a href="/demo/extraction/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-table text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Structured Data Extraction</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Pull key fields from contracts and reports into CRM or spreadsheets. Validate and push automatically.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Extraction</span>
+                <span class="cat-tag" style="font-size:9.5px;">CRM push</span>
+                <span class="cat-tag" style="font-size:9.5px;">Spreadsheet export</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- SALES & AUTOMATION -->
+        <div>
+          <p class="cat-section-label mb-5" style="color: #475569; border-color: rgba(255,255,255,0.04);">
+            <i class="fas fa-plug"></i> Sales & Automation
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <a href="/demo/qualification/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-filter-circle-dollar text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <div class="badge-live mb-2" style="width:fit-content; font-size:9px; padding: 2px 8px;"><span class="dot" style="width:4px;height:4px;"></span>Demo</div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">AI Sales & Lead Qualification</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Qualifies leads, scores them, pushes to CRM, and books the right next step automatically.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Lead scoring</span>
+                <span class="cat-tag" style="font-size:9.5px;">CRM push</span>
+              </div>
+            </a>
+
+            <a href="/demo/automation-engine/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-diagram-project text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <div class="badge-live badge-pink mb-2" style="width:fit-content; font-size:9px; padding: 2px 8px;"><span class="dot" style="width:4px;height:4px;"></span>Demo</div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Backend Automation Engine</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Triggers workflows from chat, forms, emails, and CRM events. Smart routing and real-time updates.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Triggers</span>
+                <span class="cat-tag" style="font-size:9.5px;">Webhooks</span>
+                <span class="cat-tag" style="font-size:9.5px;">Two-way sync</span>
+              </div>
+            </a>
+
+            <a href="/demo/crm-workflow/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-gears text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">AI CRM & Workflow Automation</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Auto-tag contacts, route leads, create tickets, and trigger follow-ups. One lead → full auto pipeline.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Routing</span>
+                <span class="cat-tag" style="font-size:9.5px;">CRM</span>
+                <span class="cat-tag" style="font-size:9.5px;">Pipeline</span>
+              </div>
+            </a>
+
+            <a href="https://integration-services.vercel.app/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-arrows-rotate text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Integration Services</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Two-way sync across CRMs, email, booking, Slack/Discord, and APIs.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Webhooks</span>
+                <span class="cat-tag" style="font-size:9.5px;">APIs</span>
+                <span class="cat-tag" style="font-size:9.5px;">Sync</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- ANALYTICS & QUALITY -->
+        <div>
+          <p class="cat-section-label mb-5" style="color: #475569; border-color: rgba(255,255,255,0.04);">
+            <i class="fas fa-chart-line"></i> Analytics & Quality
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <a href="/demo/analytics/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-chart-pie text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">AI Analytics & Insights</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Intent detection, performance reports, support bottlenecks, and conversion insights.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Funnels</span>
+                <span class="cat-tag" style="font-size:9.5px;">Optimization</span>
+              </div>
+            </a>
+
+            <a href="/demo/quality-control/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-shield-heart text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Quality Control & Monitoring</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Detect unhappy customers, bad responses, and compliance issues — and alert humans instantly.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Sentiment</span>
+                <span class="cat-tag" style="font-size:9.5px;">QA</span>
+                <span class="cat-tag" style="font-size:9.5px;">Compliance</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+        <!-- CUSTOM BUILDS -->
+        <div>
+          <p class="cat-section-label mb-5" style="color: #475569; border-color: rgba(255,255,255,0.04);">
+            <i class="fas fa-wand-magic-sparkles"></i> Custom Builds
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+
+            <a href="/demo/custom-ai-systems/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-code text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Custom AI Systems</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Tailored logic, flows, permissions, dashboards, and integrations built specifically for your business.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Custom logic</span>
+                <span class="cat-tag" style="font-size:9.5px;">Dashboards</span>
+              </div>
+            </a>
+
+            <a href="https://prompt-engineering-ai-training.vercel.app/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(236,72,153,0.1); border: 1px solid rgba(236,72,153,0.15);">
+                  <i class="fas fa-pen-nib text-xs" style="color: #F472B6;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Prompt Engineering & Training</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">Brand voice tuning, workflow prompts, safety and compliance tuning for your specific industry.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Brand voice</span>
+                <span class="cat-tag" style="font-size:9.5px;">Guardrails</span>
+              </div>
+            </a>
+
+            <a href="https://pdf-generation-pink.vercel.app/" class="cat-bento">
+              <div class="flex items-start justify-between mb-3">
+                <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background: rgba(59,130,246,0.1); border: 1px solid rgba(59,130,246,0.15);">
+                  <i class="fas fa-file-pdf text-xs" style="color: #60A5FA;"></i>
+                </div>
+                <span class="arrow-link" style="width:24px;height:24px;font-size:9px;"><i class="fas fa-arrow-up-right"></i></span>
+              </div>
+              <h4 class="text-sm font-semibold mb-1" style="color: #E2E8F0;">Pitch Deck Generation</h4>
+              <p class="text-xs leading-relaxed" style="color: #475569;">AI-powered investor-ready presentations with custom branding, data visualization, and compelling narratives.</p>
+              <div class="mt-3 flex flex-wrap gap-1 cat-tag-row">
+                <span class="cat-tag" style="font-size:9.5px;">Pitch decks</span>
+                <span class="cat-tag" style="font-size:9.5px;">Branding</span>
+              </div>
+            </a>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── BOTTOM CTA ── -->
+    <div class="rounded-2xl overflow-hidden relative" style="border: 1px solid rgba(255,255,255,0.06); background: rgba(15,23,42,0.8);">
+      <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at 70% 50%, rgba(236,72,153,0.06) 0%, transparent 60%);"></div>
+      <div class="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-8 md:p-10">
+        <div>
+          <h4 class="serif text-2xl md:text-3xl" style="color: #F1F5F9;">Want us to recommend the exact stack?</h4>
+          <p class="mt-2 text-sm" style="color: #475569;">We'll map your needs to the catalogue and walk you through a live demo.</p>
+        </div>
+        <a href="#" data-open-proposal-modal="true" class="btn-primary flex-shrink-0">
+          <i class="fas fa-play-circle text-sm"></i> Go to Demo
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>

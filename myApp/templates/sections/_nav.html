@@ -1,0 +1,29 @@
+{% comment %}
+Clean Sticky Navigation Bar
+{% endcomment %}
+<nav class="fixed top-0 left-0 right-0 z-50 glass-card border-b border-text-dark/20 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <!-- Left: Logo -->
+            <div class="flex items-center gap-3">
+                <a href="/" class="flex items-center gap-2 hover:opacity-90 transition-opacity">
+                    <img
+                        src="https://res.cloudinary.com/dcuswyfur/image/upload/v1772104053/rapidprospect_r6orxo.png"
+                        alt="RapidProspect"
+                        class="h-12 w-auto"
+                    />
+                </a>
+            </div>
+            
+            <!-- Right: Navigation Links -->
+            <div class="flex items-center gap-6">
+                <a href="/#catalogue" class="text-text-mid hover:text-text-light transition-colors font-medium">
+                    <i class="fas fa-layer-group mr-2"></i>
+                    Catalogue
+                </a>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="h-20"></div> <!-- Spacer for fixed nav -->
+

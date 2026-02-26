@@ -1,0 +1,151 @@
+<div id="proposal-modal" class="fixed inset-0 z-50 hidden items-center justify-center px-4">
+    <!-- Backdrop -->
+    <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+
+    <!-- Modal content -->
+    <div class="relative max-w-3xl w-full glass-card rounded-2xl p-8 mx-auto">
+        <button type="button"
+                id="proposal-close"
+                class="absolute top-4 right-4 text-text-gray hover:text-text-light">
+            <i class="fas fa-times text-lg"></i>
+        </button>
+
+        <h2 class="text-3xl font-bold text-text-light mb-3">
+            Tell us what you need. We'll send a tailored proposal.
+        </h2>
+        <p class="text-text-mid mb-8">
+            Share a few details about your team, channels, and goals. We’ll map you to the right AI stack and follow up via email.
+        </p>
+
+        <form id="proposal-form" class="space-y-4">
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-text-gray mb-1">Name *</label>
+                    <input name="name" type="text" required
+                           class="w-full rounded-xl bg-dark-2/80 border border-text-dark/40 px-3 py-2 text-sm text-text-light focus:outline-none focus:ring-2 focus:ring-blue-electric/60">
+                </div>
+                <div>
+                    <label class="block text-sm text-text-gray mb-1">Work email *</label>
+                    <input name="email" type="email" required
+                           class="w-full rounded-xl bg-dark-2/80 border border-text-dark/40 px-3 py-2 text-sm text-text-light focus:outline-none focus:ring-2 focus:ring-blue-electric/60">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm text-text-gray mb-1">Company</label>
+                    <input name="company" type="text"
+                           class="w-full rounded-xl bg-dark-2/80 border border-text-dark/40 px-3 py-2 text-sm text-text-light focus:outline-none focus:ring-2 focus:ring-blue-electric/60">
+                </div>
+                <div>
+                    <label class="block text-sm text-text-gray mb-1">Website</label>
+                    <input name="website" type="text"
+                           class="w-full rounded-xl bg-dark-2/80 border border-text-dark/40 px-3 py-2 text-sm text-text-light focus:outline-none focus:ring-2 focus:ring-blue-electric/60">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm text-text-gray mb-1">What are you looking to automate or improve?</label>
+                <textarea name="message" rows="4"
+                          class="w-full rounded-xl bg-dark-2/80 border border-text-dark/40 px-3 py-2 text-sm text-text-light focus:outline-none focus:ring-2 focus:ring-blue-electric/60"></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 mt-4">
+                <button type="submit"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold text-white bg-gradient-to-r from-blue-electric to-pink-neon shadow-[0_20px_60px_-20px_rgba(236,72,153,0.35)] hover:opacity-95 transition disabled:opacity-60 disabled:cursor-not-allowed">
+                    <i class="fas fa-calendar-check"></i>
+                    Go to Demo
+                </button>
+
+                <button type="submit"
+                        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-semibold border border-text-dark/30 bg-dark-2/60 text-text-light backdrop-blur hover:bg-dark-2/80 transition disabled:opacity-60 disabled:cursor-not-allowed">
+                    <i class="fas fa-bolt"></i>
+                    Get a Proposal
+                </button>
+
+                <p id="proposal-status" class="text-sm text-text-gray ml-0 md:ml-3 mt-2 md:mt-0"></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const form = document.getElementById('proposal-form');
+        const modal = document.getElementById('proposal-modal');
+        const closeBtn = document.getElementById('proposal-close');
+        if (!form || !modal) return;
+
+        // Open modal when any trigger is clicked
+        const openButtons = document.querySelectorAll('[data-open-proposal-modal="true"]');
+        openButtons.forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+        });
+
+        // Close modal helpers
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+                closeModal();
+            });
+        }
+
+        // Close when clicking backdrop
+        modal.addEventListener('click', function (e) {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        const statusEl = document.getElementById('proposal-status');
+
+        form.addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            if (!statusEl) return;
+
+            statusEl.textContent = 'Sending...';
+
+            const formData = new FormData(form);
+            const payload = {};
+            formData.forEach((value, key) => {
+                payload[key] = value;
+            });
+
+            const buttons = form.querySelectorAll('button[type="submit"]');
+            buttons.forEach(btn => btn.disabled = true);
+
+            try {
+                const response = await fetch('/api/proposal-request/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload),
+                });
+
+                if (response.ok) {
+                    statusEl.textContent = 'Got it — we’ll email you a proposal shortly.';
+                    form.reset();
+                } else {
+                    statusEl.textContent = 'Something went wrong sending your request. Please try again.';
+                }
+            } catch (err) {
+                statusEl.textContent = 'Network error — please try again.';
+            } finally {
+                buttons.forEach(btn => btn.disabled = false);
+            }
+        });
+    })();
+</script>
+
+
